@@ -1,0 +1,944 @@
+{
+  "modules": [
+    {
+      "id": 1,
+      "title": "What is Node.js?",
+      "hours": "Hour 1",
+      "intro": "Node.js is a JavaScript runtime built on Chrome's V8 engine. It runs JS outside the browser, on the server. It uses an event-driven, non-blocking I/O model.",
+      "takeaway": "Node.js = JavaScript + V8 + libuv. It runs on the server, not in a browser. Its superpower is non-blocking I/O.",
+      "questions": [
+        {
+          "text": "What JavaScript engine does Node.js use?",
+          "code": null,
+          "options": [
+            "SpiderMonkey",
+            "V8",
+            "Chakra",
+            "Hermes"
+          ],
+          "correct": 1,
+          "explanation": "V8 is Google's open-source JS engine, also used in Chrome. Node.js embeds V8 to run JS on the server."
+        },
+        {
+          "text": "Node.js is primarily used for:",
+          "code": null,
+          "options": [
+            "Mobile apps",
+            "Game development",
+            "Server-side / backend development",
+            "Styling web pages"
+          ],
+          "correct": 2,
+          "explanation": "Node.js is primarily used for server-side and backend development."
+        },
+        {
+          "text": "Node.js is single-threaded. True or False?",
+          "code": null,
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "explanation": "Node.js runs JS in a single thread but uses the libuv library to handle async operations (file I/O, network) in the background via the event loop."
+        },
+        {
+          "text": "Which of these CAN'T you do in Node.js that you can in a browser?",
+          "code": null,
+          "options": [
+            "Read files from the filesystem",
+            "Make HTTP requests",
+            "Access the `document` object",
+            "Run JavaScript"
+          ],
+          "correct": 2,
+          "explanation": "`document`, `window`, `localStorage` are browser APIs. Node has no DOM."
+        },
+        {
+          "text": "What command checks your Node.js version?",
+          "code": null,
+          "options": [
+            "node -version",
+            "node --v",
+            "node --version",
+            "nodejs -v"
+          ],
+          "correct": 2,
+          "explanation": "The command `node --version` checks your installed Node.js version."
+        },
+        {
+          "text": "Code Reading: What does this print?",
+          "code": "console.log(\"Hello from Node!\");\nconsole.log(typeof window);",
+          "options": [
+            "Hello from Node! then object",
+            "Hello from Node! then undefined",
+            "Error",
+            "Hello from Node! then function"
+          ],
+          "correct": 1,
+          "explanation": "In Node.js, `window` is undefined because it's a browser-only global object."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Node.js Modules & require/import",
+      "hours": "Hour 2-3",
+      "intro": "Node.js uses a module system to split code into reusable files. CommonJS (`require`) is the default. ES Modules (`import/export`) work with \"type\": \"module\" in package.json.",
+      "takeaway": "CommonJS uses require/module.exports. Core modules like fs, path, http are built-in. __dirname gives you the current directory path.",
+      "questions": [
+        {
+          "text": "What function loads a module in CommonJS?",
+          "code": null,
+          "options": [
+            "import()",
+            "load()",
+            "require()",
+            "fetch()"
+          ],
+          "correct": 2,
+          "explanation": "In CommonJS, require() is used to load modules."
+        },
+        {
+          "text": "What does `module.exports` do?",
+          "code": null,
+          "options": [
+            "Imports another file",
+            "Defines what a module exposes to other files",
+            "Deletes a module",
+            "Logs module info"
+          ],
+          "correct": 1,
+          "explanation": "module.exports defines what a module exposes for other files to import."
+        },
+        {
+          "text": "What are Node's built-in core modules called?",
+          "code": null,
+          "options": [
+            "npm modules",
+            "external modules",
+            "core modules",
+            "global modules"
+          ],
+          "correct": 2,
+          "explanation": "`fs`, `path`, `http`, `os`, `events` are core modules - no install needed."
+        },
+        {
+          "text": "To use the `path` module, you write:",
+          "code": null,
+          "options": [
+            "import path",
+            "const path = require('path')",
+            "use path;",
+            "include path"
+          ],
+          "correct": 1,
+          "explanation": "Use require() to load the path module in CommonJS."
+        },
+        {
+          "text": "Code Reading: What does this output?",
+          "code": "// math.js\nconst add = (a, b) => a + b;\nmodule.exports = { add };\n\n// index.js\nconst { add } = require('./math');\nconsole.log(add(3, 4));",
+          "options": [
+            "undefined",
+            "34",
+            "7",
+            "Error"
+          ],
+          "correct": 2,
+          "explanation": "The add function adds 3 and 4, resulting in 7."
+        },
+        {
+          "text": "What's Wrong? const fs = require('filesystem');",
+          "code": "const fs = require('filesystem');",
+          "options": [
+            "Nothing is wrong",
+            "Should be require('fs')",
+            "Should be import fs",
+            "fs doesn't exist in Node"
+          ],
+          "correct": 1,
+          "explanation": "The correct module name is 'fs', not 'filesystem'."
+        },
+        {
+          "text": "The `__dirname` variable in Node gives you:",
+          "code": null,
+          "options": [
+            "The current user's home directory",
+            "The absolute path of the current file's directory",
+            "The root of the OS",
+            "The npm package name"
+          ],
+          "correct": 1,
+          "explanation": "__dirname provides the absolute path of the directory containing the current file."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "npm & package.json",
+      "hours": "Hour 3-4",
+      "intro": "npm (Node Package Manager) manages third-party packages. `package.json` is the project manifest - it defines name, version, scripts, and dependencies.",
+      "takeaway": "npm init creates package.json. Dependencies go in node_modules/. Use --save-dev for dev-only packages. package-lock.json locks versions.",
+      "questions": [
+        {
+          "text": "What command initializes a new Node project?",
+          "code": null,
+          "options": [
+            "node init",
+            "npm start",
+            "npm init -y",
+            "npm create"
+          ],
+          "correct": 2,
+          "explanation": "`npm init -y` quickly initializes a new Node.js project with default settings."
+        },
+        {
+          "text": "Where are npm packages installed locally?",
+          "code": null,
+          "options": [
+            "/usr/local/lib",
+            "node_modules/ folder",
+            "packages/",
+            "lib/"
+          ],
+          "correct": 1,
+          "explanation": "npm installs packages locally in the node_modules/ directory."
+        },
+        {
+          "text": "What's the difference between `dependencies` and `devDependencies`?",
+          "code": null,
+          "options": [
+            "No difference",
+            "devDependencies are only used in development, not production",
+            "dependencies are optional",
+            "devDependencies run faster"
+          ],
+          "correct": 1,
+          "explanation": "devDependencies are tools needed only for development, not in production."
+        },
+        {
+          "text": "Which command installs a package as a devDependency?",
+          "code": null,
+          "options": [
+            "npm install nodemon",
+            "npm install --save nodemon",
+            "npm install --save-dev nodemon",
+            "npm dev install nodemon"
+          ],
+          "correct": 2,
+          "explanation": "Use --save-dev flag to install as a development dependency."
+        },
+        {
+          "text": "What does `package-lock.json` do?",
+          "code": null,
+          "options": [
+            "Prevents new packages from being installed",
+            "Locks exact versions of all installed dependencies",
+            "Locks the Node.js version",
+            "Encrypts your packages"
+          ],
+          "correct": 1,
+          "explanation": "package-lock.json ensures consistent dependency versions across installations."
+        },
+        {
+          "text": "The `scripts` section in `package.json` lets you:",
+          "code": null,
+          "options": [
+            "Write JavaScript inside JSON",
+            "Define shortcuts for terminal commands (e.g., npm start)",
+            "Install packages automatically",
+            "Set environment variables"
+          ],
+          "correct": 1,
+          "explanation": "Scripts define custom command shortcuts that can be run with npm run."
+        },
+        {
+          "text": "What's Wrong?",
+          "code": "{\n  \"name\": \"my-app\",\n  \"version\": 1.0,\n  \"main\": \"index.js\"\n}",
+          "options": [
+            "main should be entry",
+            "version must be a string like \"1.0.0\"",
+            "Missing scripts",
+            "Nothing is wrong"
+          ],
+          "correct": 1,
+          "explanation": "The version field must be a string in semantic versioning format."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "The Event Loop & Async Fundamentals",
+      "hours": "Hour 4-6",
+      "intro": "The event loop is Node's superpower. JS is single-threaded, but Node offloads I/O to libuv. The event loop picks up callbacks when those operations finish. This is why Node is fast without multithreading.",
+      "takeaway": "Event loop manages async callbacks. Non-blocking I/O runs in background. setTimeout goes to callback queue. process.nextTick() runs before I/O.",
+      "questions": [
+        {
+          "text": "What is the event loop responsible for?",
+          "code": null,
+          "options": [
+            "Running multiple threads",
+            "Managing asynchronous callbacks and non-blocking I/O",
+            "Garbage collection",
+            "Compiling JavaScript"
+          ],
+          "correct": 1,
+          "explanation": "The event loop manages async operations and callbacks in Node.js."
+        },
+        {
+          "text": "What does \"non-blocking I/O\" mean?",
+          "code": null,
+          "options": [
+            "Files cannot be read",
+            "The program waits for each operation to finish",
+            "Operations run in the background; code doesn't pause",
+            "I/O runs on a separate CPU core"
+          ],
+          "correct": 2,
+          "explanation": "Non-blocking means operations execute without pausing the main thread."
+        },
+        {
+          "text": "What's the output order?",
+          "code": "console.log(\"1\");\nsetTimeout(() => console.log(\"2\"), 0);\nconsole.log(\"3\");",
+          "options": [
+            "1, 2, 3",
+            "1, 3, 2",
+            "2, 1, 3",
+            "Error"
+          ],
+          "correct": 1,
+          "explanation": "setTimeout is async. Even with 0ms, it's pushed to the callback queue. Sync code runs first."
+        },
+        {
+          "text": "The call stack handles:",
+          "code": null,
+          "options": [
+            "Async operations",
+            "Synchronous function execution",
+            "HTTP requests",
+            "Memory allocation"
+          ],
+          "correct": 1,
+          "explanation": "The call stack manages synchronous function execution."
+        },
+        {
+          "text": "`process.nextTick()` runs:",
+          "code": null,
+          "options": [
+            "On the next iteration of the event loop",
+            "After all I/O events",
+            "Before I/O events, at the end of the current operation",
+            "After setTimeout"
+          ],
+          "correct": 2,
+          "explanation": "process.nextTick() executes before I/O events in the current phase."
+        },
+        {
+          "text": "Code Reading - Output order:",
+          "code": "setTimeout(() => console.log(\"A\"), 100);\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");",
+          "options": [
+            "A, B, C",
+            "C, A, B",
+            "C, B, A",
+            "B, C, A"
+          ],
+          "correct": 2,
+          "explanation": "C runs first (sync), then B (0ms timeout), then A (100ms timeout)."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Callbacks, Promises & Async/Await",
+      "hours": "Hour 6-8",
+      "intro": "Callbacks were Node's original async pattern. Promises improved readability. `async/await` makes async code look synchronous. All three are used in real codebases.",
+      "takeaway": "Callbacks are functions passed to be called later. Promises solve callback hell. async/await is syntactic sugar over Promises. Use try/catch for async errors.",
+      "questions": [
+        {
+          "text": "A callback is:",
+          "code": null,
+          "options": [
+            "A function that runs immediately",
+            "A function passed to another function to call later",
+            "A type of promise",
+            "A return value"
+          ],
+          "correct": 1,
+          "explanation": "A callback is a function passed as an argument to be executed later."
+        },
+        {
+          "text": "What problem did Promises solve?",
+          "code": null,
+          "options": [
+            "Memory leaks",
+            "Callback hell - deeply nested callbacks",
+            "CPU usage",
+            "Module loading"
+          ],
+          "correct": 1,
+          "explanation": "Promises provide a cleaner alternative to deeply nested callbacks."
+        },
+        {
+          "text": "A Promise has three states:",
+          "code": null,
+          "options": [
+            "start, middle, end",
+            "pending, resolved, rejected",
+            "pending, fulfilled, rejected",
+            "loading, done, error"
+          ],
+          "correct": 2,
+          "explanation": "The three Promise states are: pending, fulfilled, and rejected."
+        },
+        {
+          "text": "`async/await` is:",
+          "code": null,
+          "options": [
+            "A replacement for Promises",
+            "Syntactic sugar on top of Promises",
+            "A new runtime feature",
+            "Synchronous code"
+          ],
+          "correct": 1,
+          "explanation": "async/await provides cleaner syntax for working with Promises."
+        },
+        {
+          "text": "Code Reading: What does this log?",
+          "code": "async function getData() {\n  return 42;\n}\ngetData().then(val => console.log(val));",
+          "options": [
+            "undefined",
+            "Promise { 42 }",
+            "42",
+            "Error"
+          ],
+          "correct": 2,
+          "explanation": "Async functions return Promises. The .then() receives the resolved value."
+        },
+        {
+          "text": "What's Wrong?",
+          "code": "async function fetchData() {\n  const data = fetch('https://api.example.com/data');\n  console.log(data);\n}",
+          "options": [
+            "fetch doesn't work in Node",
+            "Missing await before fetch()",
+            "async functions can't use fetch",
+            "Nothing is wrong"
+          ],
+          "correct": 1,
+          "explanation": "fetch() returns a Promise, so you need await to get the actual data."
+        },
+        {
+          "text": "How do you handle errors with `async/await`?",
+          "code": null,
+          "options": [
+            ".catch()",
+            "try/catch block",
+            "if (error)",
+            "Promise.reject()"
+          ],
+          "correct": 1,
+          "explanation": "Use try/catch blocks to handle errors in async/await code."
+        },
+        {
+          "text": "`Promise.all([p1, p2, p3])` resolves when:",
+          "code": null,
+          "options": [
+            "The first promise resolves",
+            "All promises resolve",
+            "Any promise resolves",
+            "The slowest promise fails"
+          ],
+          "correct": 1,
+          "explanation": "Promise.all waits for all promises to resolve (or any to reject)."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "File System (fs module)",
+      "hours": "Hour 8-10",
+      "intro": "The `fs` module lets Node read, write, delete, and watch files. Use `fs.promises` or the callback-based API. Always handle errors - files may not exist.",
+      "takeaway": "fs.readFile() is async, fs.readFileSync() blocks. Use 'utf8' encoding for readable strings. fs.writeFile() creates files. fs.unlink() deletes them.",
+      "questions": [
+        {
+          "text": "To read a file asynchronously, you use:",
+          "code": null,
+          "options": [
+            "fs.readFileSync()",
+            "fs.readFile()",
+            "fs.open()",
+            "fs.get()"
+          ],
+          "correct": 1,
+          "explanation": "fs.readFile() reads files asynchronously without blocking."
+        },
+        {
+          "text": "What's the difference between `readFile` and `readFileSync`?",
+          "code": null,
+          "options": [
+            "Same function, different names",
+            "readFileSync blocks the thread; readFile is async",
+            "readFile is faster",
+            "readFileSync uses promises"
+          ],
+          "correct": 1,
+          "explanation": "readFileSync is synchronous and blocks execution; readFile is async."
+        },
+        {
+          "text": "Which encoding returns a readable string (not a Buffer)?",
+          "code": null,
+          "options": [
+            "'binary'",
+            "'base64'",
+            "'utf8'",
+            "No encoding needed"
+          ],
+          "correct": 2,
+          "explanation": "The 'utf8' encoding converts Buffer data to readable string format."
+        },
+        {
+          "text": "Code Reading: What happens if the file doesn't exist?",
+          "code": "const fs = require('fs');\nfs.writeFile('hello.txt', 'Node is cool', (err) => {\n  if (err) throw err;\n  console.log('File saved!');\n});",
+          "options": [
+            "An error is thrown",
+            "It's created automatically",
+            "Nothing happens",
+            "It logs undefined"
+          ],
+          "correct": 1,
+          "explanation": "writeFile() creates the file automatically if it doesn't exist."
+        },
+        {
+          "text": "`fs.appendFile()` does what?",
+          "code": null,
+          "options": [
+            "Reads a file",
+            "Replaces file contents",
+            "Adds content to the end of a file",
+            "Deletes a file"
+          ],
+          "correct": 2,
+          "explanation": "appendFile() adds content to the end without replacing existing data."
+        },
+        {
+          "text": "To delete a file:",
+          "code": null,
+          "options": [
+            "fs.delete()",
+            "fs.remove()",
+            "fs.unlink()",
+            "fs.destroy()"
+          ],
+          "correct": 2,
+          "explanation": "fs.unlink() is the method to delete files in Node.js."
+        },
+        {
+          "text": "What's Wrong?",
+          "code": "const fs = require('fs');\nconst data = fs.readFile('data.txt', 'utf8');\nconsole.log(data);",
+          "options": [
+            "readFile doesn't accept 'utf8'",
+            "readFile is async - data is undefined, use readFileSync or a callback",
+            "Missing error handling",
+            "Nothing is wrong"
+          ],
+          "correct": 1,
+          "explanation": "readFile is async and requires a callback. Without it, data will be undefined."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "HTTP Module & Building a Server",
+      "hours": "Hour 10-13",
+      "intro": "Node's built-in `http` module lets you create web servers. You handle requests and send responses manually. This is the foundation Express is built on.",
+      "takeaway": "http.createServer() creates servers. req contains request data. res.writeHead() sets headers. res.end() sends response. This is what Express abstracts.",
+      "questions": [
+        {
+          "text": "Which built-in module creates HTTP servers?",
+          "code": null,
+          "options": [
+            "net",
+            "http",
+            "server",
+            "web"
+          ],
+          "correct": 1,
+          "explanation": "The http module is Node's built-in module for creating web servers."
+        },
+        {
+          "text": "What does `req` represent in a request handler?",
+          "code": null,
+          "options": [
+            "The server configuration",
+            "The incoming HTTP request",
+            "The response to send",
+            "A route definition"
+          ],
+          "correct": 1,
+          "explanation": "req (request) represents the incoming HTTP request from the client."
+        },
+        {
+          "text": "`res.end()` does what?",
+          "code": null,
+          "options": [
+            "Closes the server",
+            "Sends the response and ends the connection",
+            "Throws an error",
+            "Starts the response"
+          ],
+          "correct": 1,
+          "explanation": "res.end() finalizes and sends the response to the client."
+        },
+        {
+          "text": "To set the HTTP status code:",
+          "code": null,
+          "options": [
+            "res.status = 200",
+            "res.code(200)",
+            "res.writeHead(200)",
+            "res.setStatus(200)"
+          ],
+          "correct": 2,
+          "explanation": "res.writeHead() sets status code and headers."
+        },
+        {
+          "text": "Code Reading: When you visit http://localhost:3000:",
+          "code": "const http = require('http');\nconst server = http.createServer((req, res) => {\n  res.writeHead(200, { 'Content-Type': 'text/plain' });\n  res.end('Hello World');\n});\nserver.listen(3000);",
+          "options": [
+            "You see an empty page",
+            "You see Hello World",
+            "The server crashes",
+            "JSON is returned"
+          ],
+          "correct": 1,
+          "explanation": "The server responds with 'Hello World' as plain text."
+        },
+        {
+          "text": "`req.url` gives you:",
+          "code": null,
+          "options": [
+            "The full domain",
+            "The path of the request (e.g., /about)",
+            "The HTTP method",
+            "The request body"
+          ],
+          "correct": 1,
+          "explanation": "req.url contains the URL path of the request."
+        },
+        {
+          "text": "How do you read the request body from a POST request with raw `http`?",
+          "code": null,
+          "options": [
+            "req.body",
+            "req.data",
+            "Collect data events then use the end event",
+            "req.readBody()"
+          ],
+          "correct": 2,
+          "explanation": "Request bodies arrive in chunks via 'data' events, completed on 'end' event."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Express.js",
+      "hours": "Hour 13-17",
+      "intro": "Express is a minimal web framework for Node. It adds routing, middleware, and request/response helpers on top of the raw `http` module. It's the most popular Node.js framework.",
+      "takeaway": "Express simplifies routing. Middleware processes requests before routes. app.use() mounts middleware. res.json() sends JSON. req.params accesses route parameters.",
+      "questions": [
+        {
+          "text": "Express is:",
+          "code": null,
+          "options": [
+            "A built-in Node module",
+            "A third-party npm package",
+            "A database",
+            "A templating engine"
+          ],
+          "correct": 1,
+          "explanation": "Express is an npm package that must be installed separately."
+        },
+        {
+          "text": "To install Express:",
+          "code": null,
+          "options": [
+            "node install express",
+            "npm install express",
+            "npm get express",
+            "require install express"
+          ],
+          "correct": 1,
+          "explanation": "Use npm install express to add Express to your project."
+        },
+        {
+          "text": "What is middleware in Express?",
+          "code": null,
+          "options": [
+            "A type of database query",
+            "A function that runs between a request and response",
+            "A frontend library",
+            "A route definition"
+          ],
+          "correct": 1,
+          "explanation": "Middleware are functions that process requests before reaching routes."
+        },
+        {
+          "text": "`app.use()` is used to:",
+          "code": null,
+          "options": [
+            "Define a GET route",
+            "Start the server",
+            "Mount middleware",
+            "Read request headers"
+          ],
+          "correct": 2,
+          "explanation": "app.use() registers middleware in the Express application."
+        },
+        {
+          "text": "To send JSON from a route:",
+          "code": null,
+          "options": [
+            "res.json({ key: 'value' })",
+            "res.send(JSON)",
+            "res.write({ key: 'value' })",
+            "JSON.send(res)"
+          ],
+          "correct": 0,
+          "explanation": "res.json() automatically sets headers and sends JSON data."
+        },
+        {
+          "text": "Code Reading: A GET request to /hello returns:",
+          "code": "const express = require('express');\nconst app = express();\n\napp.get('/hello', (req, res) => {\n  res.send('Hi there!');\n});\n\napp.listen(3000);",
+          "options": [
+            "JSON",
+            "Hi there!",
+            "An error",
+            "Nothing"
+          ],
+          "correct": 1,
+          "explanation": "The route responds with the text 'Hi there!' when accessed."
+        },
+        {
+          "text": "Route parameters are accessed via:",
+          "code": null,
+          "options": [
+            "req.query",
+            "req.body",
+            "req.params",
+            "req.headers"
+          ],
+          "correct": 2,
+          "explanation": "req.params contains route parameters like /users/:id."
+        },
+        {
+          "text": "What's Wrong? If req.body is undefined:",
+          "code": "app.post('/data', (req, res) => {\n  console.log(req.body);\n  res.send('OK');\n});",
+          "options": [
+            "The route is wrong",
+            "Missing express.json() middleware",
+            "Should use app.get()",
+            "Nothing is wrong"
+          ],
+          "correct": 1,
+          "explanation": "You need express.json() middleware to parse request bodies."
+        },
+        {
+          "text": "`next()` in middleware does what?",
+          "code": null,
+          "options": [
+            "Stops request processing",
+            "Sends the response",
+            "Passes control to the next middleware/route",
+            "Restarts the server"
+          ],
+          "correct": 2,
+          "explanation": "next() passes control to the next middleware function in the chain."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Environment Variables & Security Basics",
+      "hours": "Hour 17-19",
+      "intro": "Never hardcode secrets. Use environment variables (.env files with `dotenv` package). This is standard practice for API keys, DB passwords, and config.",
+      "takeaway": "Store secrets in .env files. Access with process.env.VARIABLE_NAME. Add .env to .gitignore. Use dotenv package to load them. Use || for fallback values.",
+      "questions": [
+        {
+          "text": "Why avoid hardcoding secrets in code?",
+          "code": null,
+          "options": [
+            "It makes code slower",
+            "They get committed to version control and exposed",
+            "Node can't read strings",
+            "Environment variables are faster"
+          ],
+          "correct": 1,
+          "explanation": "Hardcoded secrets in code can be exposed through version control systems."
+        },
+        {
+          "text": "The popular package for loading .env files is:",
+          "code": null,
+          "options": [
+            "env-loader",
+            "dotenv",
+            "config",
+            "secrets"
+          ],
+          "correct": 1,
+          "explanation": "The dotenv package loads environment variables from .env files."
+        },
+        {
+          "text": "To access an environment variable in Node:",
+          "code": null,
+          "options": [
+            "env.MY_VAR",
+            "process.env.MY_VAR",
+            "global.MY_VAR",
+            "system.env('MY_VAR')"
+          ],
+          "correct": 1,
+          "explanation": "Use process.env.VARIABLE_NAME to access environment variables."
+        },
+        {
+          "text": "`.env` should be:",
+          "code": null,
+          "options": [
+            "Committed to git",
+            "Added to .gitignore",
+            "Stored in node_modules",
+            "Named .environment"
+          ],
+          "correct": 1,
+          "explanation": ".env files contain secrets and should never be committed to version control."
+        },
+        {
+          "text": "`process.env.PORT || 3000` means:",
+          "code": null,
+          "options": [
+            "Use port 3000 always",
+            "Use PORT env var if set, otherwise default to 3000",
+            "Use both ports",
+            "Error if PORT is not set"
+          ],
+          "correct": 1,
+          "explanation": "The || operator provides a fallback value if PORT is not defined."
+        },
+        {
+          "text": "What's Wrong?",
+          "code": "// server.js\nconst DB_PASSWORD = \"super_secret_123\";",
+          "options": [
+            "Passwords can't be strings",
+            "Hardcoded secret - should use process.env.DB_PASSWORD",
+            "Missing const",
+            "Nothing is wrong"
+          ],
+          "correct": 1,
+          "explanation": "Secrets should be stored in environment variables, not hardcoded."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Streams, Events & Production Patterns",
+      "hours": "Hour 19-24",
+      "intro": "Streams process data in chunks (great for large files). The `EventEmitter` class is Node's pub/sub system. Production apps use error handling, logging, and graceful shutdown.",
+      "takeaway": "Streams handle large data efficiently. pipe() connects streams. EventEmitter enables custom events. Listen for SIGTERM for graceful shutdown. Handle unhandledRejection.",
+      "questions": [
+        {
+          "text": "A Node.js Stream is best for:",
+          "code": null,
+          "options": [
+            "Small JSON objects",
+            "Processing large files without loading everything into memory",
+            "Database queries",
+            "HTML rendering"
+          ],
+          "correct": 1,
+          "explanation": "Streams process data in chunks, ideal for large files."
+        },
+        {
+          "text": "The four types of streams are:",
+          "code": null,
+          "options": [
+            "input, output, duplex, passthrough",
+            "readable, writable, duplex, transform",
+            "read, write, pipe, stream",
+            "sync, async, buffered, direct"
+          ],
+          "correct": 1,
+          "explanation": "Node.js has readable, writable, duplex, and transform streams."
+        },
+        {
+          "text": "`pipe()` connects:",
+          "code": null,
+          "options": [
+            "Two HTTP routes",
+            "A readable stream to a writable stream",
+            "Two modules",
+            "A callback to a promise"
+          ],
+          "correct": 1,
+          "explanation": "pipe() pipes data from a readable stream to a writable stream."
+        },
+        {
+          "text": "`EventEmitter` is used to:",
+          "code": null,
+          "options": [
+            "Emit HTTP requests",
+            "Create custom events and listen for them",
+            "Handle file streams",
+            "Manage process signals"
+          ],
+          "correct": 1,
+          "explanation": "EventEmitter enables creating and listening to custom events."
+        },
+        {
+          "text": "Code Reading - Output:",
+          "code": "const EventEmitter = require('events');\nconst emitter = new EventEmitter();\n\nemitter.on('greet', (name) => {\n  console.log(`Hello, ${name}!`);\n});\n\nemitter.emit('greet', 'Kibria');",
+          "options": [
+            "Nothing",
+            "Hello, undefined!",
+            "Hello, Kibria!",
+            "Error"
+          ],
+          "correct": 2,
+          "explanation": "The event listener receives the name and logs 'Hello, Kibria!'."
+        },
+        {
+          "text": "For graceful shutdown, you listen to:",
+          "code": null,
+          "options": [
+            "process.on('exit')",
+            "process.on('SIGTERM')",
+            "app.close()",
+            "server.stop()"
+          ],
+          "correct": 1,
+          "explanation": "SIGTERM signal is sent when requesting a graceful shutdown."
+        },
+        {
+          "text": "What's Wrong?",
+          "code": "const emitter = new EventEmitter();\nemitter.emit('data', 'hello');\nemitter.on('data', (msg) => console.log(msg));",
+          "options": [
+            "emit is wrong",
+            "The listener is added AFTER the event is emitted - it will never fire",
+            "EventEmitter import is missing",
+            "Nothing is wrong"
+          ],
+          "correct": 1,
+          "explanation": "Event listeners must be registered before emitting events."
+        },
+        {
+          "text": "Unhandled Promise rejections in production should be caught with:",
+          "code": null,
+          "options": [
+            "try/catch everywhere",
+            "process.on('unhandledRejection', ...)",
+            "Promise.catch()",
+            "app.use(errorHandler)"
+          ],
+          "correct": 1,
+          "explanation": "Listen to the unhandledRejection event to catch uncaught Promise errors."
+        }
+      ]
+    }
+  ]
+}

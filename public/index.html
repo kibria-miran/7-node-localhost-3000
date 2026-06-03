@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Node.js Mastery Terminal</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar: module list -->
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <span class="blink">▶</span> NODE.JS MASTERY
+        <div class="subtitle">24-HOUR BOOTCAMP</div>
+      </div>
+      <div id="module-list"></div>
+      <div id="overall-progress">
+        <div class="label">OVERALL PROGRESS</div>
+        <div class="progress-bar-outer">
+          <div class="progress-bar-inner" id="overall-bar"></div>
+        </div>
+        <div id="overall-percent">0%</div>
+      </div>
+    </aside>
+
+    <!-- Main area -->
+    <main id="main">
+      <!-- Welcome screen -->
+      <div id="welcome-screen">
+        <pre class="ascii-art">
+ _   _           _        _  ___ 
+| \ | | ___   __| | ___  | |/ / |
+|  \| |/ _ \ / _` |/ _ \ | ' /| |
+| |\  | (_) | (_| |  __/ | . \| |___
+|_| \_|\___/ \__,_|\___| |_|\_\_____|
+        </pre>
+        <div class="welcome-text typewriter" id="welcome-msg">
+          Welcome. You are about to master Node.js in 24 hours.<br>
+          Pick a module. Answer questions. Level up.
+        </div>
+        <button id="start-btn" class="terminal-btn">[ INITIALIZE TRAINING ]</button>
+      </div>
+
+      <!-- Question area (hidden initially) -->
+      <div id="question-area" class="hidden">
+        <div id="module-title-bar"></div>
+        <div id="concept-intro" class="concept-box"></div>
+        <div id="progress-info"></div>
+        
+        <div id="question-box">
+          <div id="question-text" class="typewriter"></div>
+          <div id="code-block" class="hidden"></div>
+          <div id="options"></div>
+        </div>
+
+        <div id="feedback-box" class="hidden">
+          <div id="feedback-text"></div>
+          <div id="explanation-text"></div>
+          <button id="next-btn" class="terminal-btn">[ NEXT &gt; ]</button>
+        </div>
+      </div>
+
+      <!-- Module complete (hidden initially) -->
+      <div id="module-complete" class="hidden">
+        <pre class="ascii-success">
+ ██████╗ ██████╗ ███╗   ███╗██████╗ ██╗     ███████╗████████╗███████╗
+██╔════╝██╔═══██╗████╗ ████║██╔══██╗██║     ██╔════╝╚══██╔══╝██╔════╝
+██║     ██║   ██║██╔████╔██║██████╔╝██║     █████╗     ██║   █████╗  
+██║     ██║   ██║██║╚██╔╝██║██╔═══╝ ██║     ██╔══╝     ██║   ██╔══╝  
+╚██████╗╚██████╔╝██║ ╚═╝ ██║██║     ███████╗███████╗   ██║   ███████╗
+ ╚═════╝ ╚═════╝ ╚═╝     ╚═╝╚═╝     ╚══════╝╚══════╝   ╚═╝   ╚══════╝
+        </pre>
+        <div id="module-score"></div>
+        <div id="takeaway-box"></div>
+        <button id="continue-btn" class="terminal-btn">[ NEXT MODULE ]</button>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
